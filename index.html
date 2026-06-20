@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investimentos Sem Complicação — Guia Completo Para Construir Patrimônio do Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-950: #052e16;
+  --green-900: #0a4726;
+  --green-800: #145c32;
+  --green-700: #1a7a41;
+  --green-600: #22a052;
+  --green-500: #28c060;
+  --green-400: #4dd97a;
+  --green-200: #bbf7d0;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+
+  --gold-900: #412402;
+  --gold-800: #633806;
+  --gold-700: #854f0b;
+  --gold-600: #ba7517;
+  --gold-500: #ef9f27;
+  --gold-400: #fac775;
+  --gold-100: #faeeda;
+  --gold-50:  #fffbf0;
+
+  --gray-950: #0a0a0a;
+  --gray-900: #111111;
+  --gray-800: #1c1c1c;
+  --gray-700: #2d2d2d;
+  --gray-600: #444444;
+  --gray-500: #666666;
+  --gray-400: #999999;
+  --gray-300: #cccccc;
+  --gray-200: #e5e5e5;
+  --gray-100: #f5f5f5;
+  --gray-50:  #fafafa;
+
+  --white: #ffffff;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--gray-900);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── UTILITIES ────────────────────── */
+.container      { max-width: 860px;  margin: 0 auto; padding: 0 20px; }
+.container-wide { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+.text-center    { text-align: center; }
+.section        { padding: 80px 0; }
+.section-sm     { padding: 56px 0; }
+
+/* ── BUTTONS ──────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 40px;
+  border-radius: var(--radius-xl);
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  line-height: 1.2;
+}
+.btn-primary {
+  background: var(--green-700);
+  color: var(--white);
+  box-shadow: 0 4px 24px rgba(22,120,62,0.35);
+}
+.btn-primary:hover {
+  background: var(--green-800);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(22,120,62,0.45);
+}
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--gold-900);
+  box-shadow: 0 4px 24px rgba(239,159,39,0.35);
+}
+.btn-gold:hover {
+  background: var(--gold-600);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(239,159,39,0.45);
+}
+.btn-lg   { padding: 22px 52px; font-size: 19px; }
+.btn-full { width: 100%; }
+
+/* ── TOP BAR ──────────────────────── */
+.topbar {
+  background: var(--green-900);
+  color: var(--green-100);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.topbar span { color: var(--gold-400); }
+
+/* ── HERO ─────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, var(--green-950) 0%, var(--green-900) 55%, #0d3d1f 100%);
+  padding: 72px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+.hero-text { text-align: left; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239,159,39,0.15);
+  border: 1px solid rgba(239,159,39,0.3);
+  color: var(--gold-400);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5.5vw, 58px);
+  line-height: 1.08;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.hero-title .accent { color: var(--gold-400); }
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 18px);
+  color: rgba(255,255,255,0.72);
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+.hero-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 28px;
+}
+.hero-price-old {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: line-through;
+}
+.hero-price-new {
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hero-price-new sup { font-size: 22px; vertical-align: top; margin-top: 8px; }
+.hero-price-new sub { font-size: 18px; vertical-align: bottom; margin-bottom: 4px; }
+.hero-guarantee {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-guarantee svg { width: 16px; height: 16px; stroke: var(--green-400); flex-shrink: 0; }
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-weight: 500;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green-400);
+  flex-shrink: 0;
+}
+
+/* Hero book mockup */
+.hero-book {
+  flex-shrink: 0;
+  width: 220px;
+}
+.hero-book img {
+  width: 220px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px 16px 16px 4px;
+  box-shadow: -8px 12px 40px rgba(0,0,0,0.5), 4px 4px 0 rgba(0,0,0,0.3);
+  display: block;
+}
+
+/* ── PROOF STRIP ──────────────────── */
+.proof-strip {
+  background: var(--green-50);
+  border-top: 1px solid var(--green-100);
+  border-bottom: 1px solid var(--green-100);
+  padding: 24px 0;
+}
+.proof-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.proof-stat { text-align: center; }
+.proof-stat-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green-800);
+  line-height: 1;
+}
+.proof-stat-label {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 3px;
+}
+.proof-divider { width: 1px; height: 40px; background: var(--green-200); }
+
+/* ── SECTION LABELS ───────────────── */
+.section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-700);
+  background: var(--green-50);
+  border: 1px solid var(--green-200);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--gray-950);
+  margin-bottom: 16px;
+}
+.section-title .green { color: var(--green-700); }
+.section-title .gold  { color: var(--gold-600);  }
+.section-desc {
+  font-size: 17px;
+  color: var(--gray-500);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ── PROBLEM ──────────────────────── */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.problem-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: #e4574a;
+  border-radius: 4px 0 0 4px;
+}
+.problem-emoji { font-size: 28px; margin-bottom: 12px; display: block; }
+.problem-card h3 { font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+.problem-card p  { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+.problem-close {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-top: 40px;
+  text-align: center;
+}
+.problem-close p {
+  font-size: 18px;
+  color: var(--gray-800);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.problem-close p strong { font-weight: 800; }
+
+/* ── IMAGE DIVIDER ────────────────── */
+.img-divider {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.75);
+}
+.img-divider-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.img-divider-wrap .overlay-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: rgba(5,46,22,0.55);
+}
+.overlay-text blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+  max-width: 680px;
+}
+.overlay-text blockquote span { color: var(--gold-400); }
+
+/* ── SOLUTION ─────────────────────── */
+.solution-card {
+  background: var(--green-950);
+  border-radius: var(--radius-xl);
+  padding: 52px 48px;
+  color: var(--white);
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.solution-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.solution-card h3 em { color: var(--gold-400); font-style: normal; }
+.solution-card p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.solution-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.solution-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.82);
+}
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── LEARN ────────────────────────── */
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.learn-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 24px 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.learn-card:hover { border-color: var(--green-400); transform: translateY(-3px); }
+.learn-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+.learn-card h4 { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+.learn-card p  { font-size: 13px; color: var(--gray-500); line-height: 1.55; }
+
+/* ── MODULES ──────────────────────── */
+.modules-wrap { margin-top: 48px; display: flex; flex-direction: column; gap: 10px; }
+.module-item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.module-num {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--green-900);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Playfair Display', serif;
+}
+.module-content h4 { font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+.module-content p  { font-size: 14px; color: var(--gray-500); line-height: 1.55; }
+.module-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.module-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green-800);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+/* ── FOR WHO ──────────────────────── */
+.for-who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.for-who-card { border-radius: var(--radius-md); padding: 32px; }
+.for-card-yes { background: var(--green-50);  border: 1px solid var(--green-200); }
+.for-card-no  { background: #fef2f2; border: 1px solid #fecaca; }
+.for-who-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 20px; }
+.for-card-yes h3 { color: var(--green-900); }
+.for-card-no  h3 { color: #991b1b; }
+.for-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.for-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.5;
+}
+.check { color: var(--green-600); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.cross { color: #dc2626;          font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+/* ── BENEFITS ─────────────────────── */
+.benefits-bg { background: var(--green-950); }
+.benefits-bg .section-label {
+  color: var(--gold-400);
+  background: rgba(239,159,39,0.12);
+  border-color: rgba(239,159,39,0.25);
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.benefit-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: background 0.2s;
+}
+.benefit-card:hover { background: rgba(255,255,255,0.08); }
+.benefit-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.benefit-card h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.benefit-card p  { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* ── BONUS ────────────────────────── */
+.bonus-wrap { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; }
+.bonus-card {
+  background: var(--gold-50);
+  border: 1px solid var(--gold-100);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.bonus-badge {
+  background: var(--gold-500);
+  color: var(--gold-900);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  flex-shrink: 0;
+  min-width: 64px;
+}
+.bonus-badge span { display: block; font-size: 22px; font-weight: 900; line-height: 1.2; font-family: 'Playfair Display', serif; }
+.bonus-content h4 { font-size: 17px; font-weight: 700; color: var(--gold-900); margin-bottom: 4px; }
+.bonus-content p  { font-size: 14px; color: var(--gold-800); line-height: 1.55; }
+.bonus-value { font-size: 13px; font-weight: 700; color: var(--green-700); margin-top: 8px; }
+
+/* ── IMAGE + TEXT SIDE BY SIDE ────── */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  margin-top: 48px;
+}
+.split-img { position: relative; min-height: 360px; }
+.split-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.split-content {
+  background: var(--green-950);
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.split-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px,3vw,30px);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+.split-content h3 em { color: var(--gold-400); font-style: normal; }
+.split-content p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.split-content .btn { margin-top: 20px; align-self: flex-start; }
+
+/* ── TESTIMONIALS ─────────────────── */
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.testi-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+}
+.testi-stars { color: var(--gold-500); font-size: 18px; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-text {
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.65;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.testi-av-green { background: var(--green-100); color: var(--green-800); }
+.testi-av-gold  { background: var(--gold-100);  color: var(--gold-800); }
+.testi-av-blue  { background: #dbeafe; color: #1e40af; }
+.testi-name  { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+.testi-role  { font-size: 12px; color: var(--gray-400); margin-top: 1px; }
+.testi-placeholder {
+  border: 2px dashed var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 14px;
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.testi-placeholder strong { font-style: normal; color: var(--gray-500); font-size: 13px; }
+
+/* ── FAQ ──────────────────────────── */
+.faq-wrap { margin-top: 48px; display: flex; flex-direction: column; gap: 8px; }
+details.faq-item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+details.faq-item summary {
+  padding: 20px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-900);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  user-select: none;
+  gap: 16px;
+}
+details.faq-item summary::-webkit-details-marker { display: none; }
+details.faq-item summary::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--green-600);
+  flex-shrink: 0;
+}
+details.faq-item[open] summary::after { content: '−'; }
+details.faq-item[open] { border-color: var(--green-300); }
+.faq-answer {
+  padding: 16px 24px 24px;
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  border-top: 1px solid var(--gray-100);
+}
+
+/* ── GUARANTEE ────────────────────── */
+.guarantee-box {
+  background: var(--green-50);
+  border: 2px solid var(--green-200);
+  border-radius: var(--radius-xl);
+  padding: 52px 48px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.guarantee-icon {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--green-100);
+  border: 3px solid var(--green-300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  flex-shrink: 0;
+}
+.guarantee-text h3 {
+  font-size: clamp(20px,3vw,28px);
+  font-weight: 800;
+  color: var(--green-900);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.guarantee-text p { font-size: 16px; color: var(--green-800); line-height: 1.65; }
+.guarantee-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.guarantee-chip {
+  background: var(--green-100);
+  color: var(--green-800);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--green-200);
+}
+
+/* ── FINAL CTA ────────────────────── */
+.final-cta-bg {
+  background: linear-gradient(135deg, var(--green-950) 0%, #0d3320 100%);
+  padding: 100px 0;
+  text-align: center;
+}
+.final-cta-eyebrow {
+  display: inline-block;
+  background: rgba(239,159,39,0.15);
+  border: 1px solid rgba(239,159,39,0.3);
+  color: var(--gold-400);
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+.final-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(30px, 5vw, 52px);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.final-cta-title em { color: var(--gold-400); font-style: normal; }
+.final-cta-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+}
+.final-price-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.final-price-old { font-size: 16px; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+.final-price-new {
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.final-price-new sup { font-size: 24px; vertical-align: top; margin-top: 10px; }
+.final-note {
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.final-note span { display: flex; align-items: center; gap: 5px; }
+.final-note-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+
+/* ── FOOTER ───────────────────────── */
+.footer {
+  background: var(--gray-950);
+  padding: 40px 0;
+  text-align: center;
+  color: var(--gray-600);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.footer a { color: var(--gray-500); text-decoration: underline; }
+.footer a:hover { color: var(--gray-300); }
+
+/* ── CENTRAL CTA BAR ──────────────── */
+.cta-bar {
+  background: var(--green-50);
+  border-top: 1px solid var(--green-100);
+  border-bottom: 1px solid var(--green-100);
+  padding: 52px 0;
+  text-align: center;
+}
+
+/* ── RESPONSIVE ───────────────────── */
+@media (max-width: 768px) {
+  .hero-inner    { grid-template-columns: 1fr; }
+  .hero-book     { display: none; }
+  .hero-text     { text-align: center; }
+  .hero-badges   { justify-content: center; }
+  .hero-guarantee { justify-content: center; }
+  .solution-card { grid-template-columns: 1fr; gap: 28px; padding: 36px 24px; }
+  .for-who-grid  { grid-template-columns: 1fr; }
+  .guarantee-box { grid-template-columns: 1fr; text-align: center; padding: 36px 24px; gap: 20px; }
+  .guarantee-icon { margin: 0 auto; }
+  .guarantee-chips { justify-content: center; }
+  .split-section { grid-template-columns: 1fr; }
+  .split-img     { min-height: 240px; }
+  .split-content .btn { align-self: stretch; text-align: center; }
+  .proof-divider { display: none; }
+  .btn-lg        { padding: 18px 28px; font-size: 17px; }
+  .bonus-card    { grid-template-columns: 1fr; }
+  .module-item   { grid-template-columns: 1fr; }
+  .module-num    { display: none; }
+  .section { padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🔥 Oferta especial por tempo limitado — apenas <span>R$ 29,90</span> com acesso imediato
+</div>
+
+<!-- ═══════════════ HERO ══════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">📘 Método Digital — Entrega Imediata</div>
+        <h1 class="hero-title">
+          Invista com<br>
+          Confiança.<br>
+          <span class="accent">Sem Complicação.</span>
+        </h1>
+        <p class="hero-subtitle">
+          O guia completo que transforma qualquer iniciante em um investidor organizado — mesmo que você nunca tenha investido um centavo na vida.
+        </p>
+        <div class="hero-price-block">
+          <span class="hero-price-old">De R$ 97,00</span>
+          <span class="hero-price-new"><sup>R$</sup>29<sub>,90</sub></span>
+        </div>
+        <a href="#mais-info" class="btn btn-gold btn-lg">
+          🚀 Quero Transformar Minha Vida Financeira
+        </a>
+        <p class="hero-guarantee">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Garantia de 7 dias — satisfação total ou seu dinheiro de volta
+        </p>
+        <div class="hero-badges">
+          <div class="badge-item"><span class="badge-dot"></span>Acesso Imediato</div>
+          <div class="badge-item"><span class="badge-dot"></span>Linguagem Simples</div>
+          <div class="badge-item"><span class="badge-dot"></span>15 Capítulos</div>
+          <div class="badge-item"><span class="badge-dot"></span>5 Bônus</div>
+          <div class="badge-item"><span class="badge-dot"></span>Para Iniciantes</div>
+        </div>
+      </div>
+      <div class="hero-book">
+        <img
+          src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=440&q=80&auto=format&fit=crop"
+          alt="Investimentos Sem Complicação — método de educação financeira"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ PROOF STRIP ════════════════ -->
+<div class="proof-strip">
+  <div class="proof-strip-inner container-wide">
+    <div class="proof-stat">
+      <div class="proof-stat-num">15</div>
+      <div class="proof-stat-label">Capítulos Completos</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-stat-num">5</div>
+      <div class="proof-stat-label">Bônus Exclusivos</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-stat-num">100%</div>
+      <div class="proof-stat-label">Foco no Iniciante</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-stat-num">7 dias</div>
+      <div class="proof-stat-label">Garantia Completa</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-stat-num">R$ 29,90</div>
+      <div class="proof-stat-label">Pagamento único</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ PROBLEM ════════════════════ -->
+<section class="section" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Você se identifica com isso?</span>
+      <h2 class="section-title">O Dinheiro <span class="gold">Parece Sumir</span> Todo Mês...</h2>
+      <p class="section-desc">Você não está sozinho. Milhões de brasileiros enfrentam exatamente os mesmos bloqueios — e quase nenhum aprendeu a resolver isso na escola.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-emoji">😰</span>
+        <h3>O medo de errar paralisa</h3>
+        <p>Você quer investir, mas tem medo de perder dinheiro. Então fica procrastinando — e o dinheiro fica parado, perdendo para a inflação.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-emoji">🌀</span>
+        <h3>Excesso de informação confusa</h3>
+        <p>YouTube, Instagram, grupos de WhatsApp... cada um fala uma coisa diferente. Você não sabe em quem confiar ou por onde começar.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-emoji">💸</span>
+        <h3>O dinheiro nunca sobra</h3>
+        <p>Toda semana você tenta economizar, mas no final do mês a conta está zerada. Parece que existe um buraco invisível no seu bolso.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-emoji">📊</span>
+        <h3>Termos financeiros intimidam</h3>
+        <p>CDI, Selic, IPCA, FGC, ETF, P/L... parece uma língua estrangeira. Ninguém traduz isso em linguagem simples e prática.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-emoji">⏳</span>
+        <h3>Sensação de que é tarde demais</h3>
+        <p>Você acha que só quem começa cedo ou tem muito dinheiro consegue investir. Fica esperando o "momento certo" que nunca chega.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-emoji">🎰</span>
+        <h3>Medo de cair em golpe</h3>
+        <p>Tem tanto esquema duvidoso por aí que você já não sabe distinguir uma boa oportunidade de uma armadilha financeira.</p>
+      </div>
+    </div>
+    <div class="problem-close">
+      <p>Se você marcou pelo menos <strong>um desses pontos</strong>, este método foi feito <em>especificamente para você.</em><br>A boa notícia? <strong>Todos esses problemas têm solução — e ela é mais simples do que você imagina.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ QUOTE IMAGE DIVIDER ═══════════════ -->
+<div class="img-divider-wrap">
+  <img
+    class="img-divider"
+    src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80&auto=format&fit=crop"
+    alt="Gráficos financeiros e crescimento de patrimônio"
+    loading="lazy"
+  />
+  <div class="overlay-text">
+    <blockquote>
+      "A riqueza não é construída em um dia. Ela é o resultado de <span>dezenas de pequenas decisões corretas</span>, tomadas consistentemente ao longo do tempo."
+    </blockquote>
+  </div>
+</div>
+
+<!-- ═════════════ SOLUTION ═══════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">A solução que você precisava</span>
+      <h2 class="section-title">Um Roteiro <span class="green">Claro e Prático</span> do Zero ao Primeiro Investimento</h2>
+      <p class="section-desc">Sem jargões desnecessários. Sem promessas impossíveis. Só o que você realmente precisa saber para tomar o controle do seu dinheiro.</p>
+    </div>
+    <div class="solution-card">
+      <div>
+        <h3><em>Investimentos Sem Complicação</em><br>O Guia Completo Para Construir Patrimônio do Zero</h3>
+        <p>Este método foi desenvolvido para quem está começando do zero. Cada capítulo foi construído de forma progressiva — você não precisa de experiência prévia, de muito dinheiro, nem de formação em economia.</p>
+        <p>Você vai aprender como funcionam as finanças pessoais, os investimentos disponíveis no Brasil e como montar uma estratégia que realmente funciona para a sua realidade.</p>
+      </div>
+      <div>
+        <ul class="solution-steps">
+          <li><span class="step-num">1</span><span>Entenda o básico que a escola nunca te ensinou sobre dinheiro e investimentos</span></li>
+          <li><span class="step-num">2</span><span>Organize suas finanças e monte sua reserva de emergência</span></li>
+          <li><span class="step-num">3</span><span>Conheça os principais investimentos do mercado brasileiro</span></li>
+          <li><span class="step-num">4</span><span>Monte uma carteira diversificada de acordo com seu perfil</span></li>
+          <li><span class="step-num">5</span><span>Construa um patrimônio sólido ao longo dos anos com consistência</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ WHAT YOU LEARN ═════════════ -->
+<section class="section" style="background: var(--gray-50);">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">O que você vai aprender</span>
+      <h2 class="section-title">Conhecimento Real Para <span class="green">Decisões Reais</span></h2>
+      <p class="section-desc">Cada tópico foi escolhido para te dar segurança e clareza — não para impressionar com complexidade.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-card"><div class="learn-icon">🗂️</div><h4>Organização Financeira</h4><p>Como mapear sua renda, despesas e criar um orçamento que você realmente vai seguir.</p></div>
+      <div class="learn-card"><div class="learn-icon">📉</div><h4>Controle de Gastos</h4><p>Técnicas práticas para identificar onde o dinheiro está vazando e como corrigir.</p></div>
+      <div class="learn-card"><div class="learn-icon">🛡️</div><h4>Reserva de Emergência</h4><p>Quanto guardar, onde deixar e como construir sua rede de proteção financeira.</p></div>
+      <div class="learn-card"><div class="learn-icon">⏳</div><h4>Juros Compostos</h4><p>O maior aliado do investidor de longo prazo — e como fazer o tempo trabalhar para você.</p></div>
+      <div class="learn-card"><div class="learn-icon">🏦</div><h4>Renda Fixa</h4><p>Tesouro Direto, CDB, LCI e LCA: o que são, como funcionam e quando escolher cada um.</p></div>
+      <div class="learn-card"><div class="learn-icon">📈</div><h4>Ações</h4><p>Como funciona a bolsa de valores, o que são ações e por que empresas criam valor.</p></div>
+      <div class="learn-card"><div class="learn-icon">🌐</div><h4>ETFs e Fundos</h4><p>A forma mais simples de diversificar — entenda fundos de índice, FIIs e muito mais.</p></div>
+      <div class="learn-card"><div class="learn-icon">🗺️</div><h4>Diversificação</h4><p>Como montar uma carteira equilibrada que resiste às oscilações do mercado.</p></div>
+      <div class="learn-card"><div class="learn-icon">🧠</div><h4>Mentalidade de Investidor</h4><p>Psicologia financeira: como evitar os erros emocionais que sabotam os investimentos.</p></div>
+      <div class="learn-card"><div class="learn-icon">🎯</div><h4>Planejamento Financeiro</h4><p>Como definir metas, criar um plano e seguir consistentemente rumo à independência financeira.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ MODULES ═════════════════════ -->
+<section class="section" id="mais-info" style="background: var(--white);">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Conteúdo do método</span>
+      <h2 class="section-title">15 Capítulos de <span class="green">Conhecimento Puro</span></h2>
+      <p class="section-desc">Um currículo completo de educação financeira, organizado para que cada capítulo construa sobre o anterior.</p>
+    </div>
+    <div class="modules-wrap">
+      <div class="module-item"><div class="module-num">01</div><div class="module-content"><h4>Entendendo o Dinheiro</h4><p>O que é dinheiro de verdade, como funciona o fluxo financeiro e a diferença entre renda, riqueza, ativos e passivos.</p><div class="module-tags"><span class="module-tag">Fundamentos</span><span class="module-tag">Base essencial</span></div></div></div>
+      <div class="module-item"><div class="module-num">02</div><div class="module-content"><h4>Organização Financeira</h4><p>Orçamento pessoal com o método 50-30-20, rastreamento de despesas, planejamento mensal e como construir a reserva de emergência.</p><div class="module-tags"><span class="module-tag">Orçamento</span><span class="module-tag">Controle</span><span class="module-tag">Reserva</span></div></div></div>
+      <div class="module-item"><div class="module-num">03</div><div class="module-content"><h4>Eliminando Dívidas</h4><p>Estratégias avalanche e bola de neve, como lidar com cartão de crédito e as armadilhas do consumo que mantêm as pessoas endividadas.</p><div class="module-tags"><span class="module-tag">Dívidas</span><span class="module-tag">Estratégia</span></div></div></div>
+      <div class="module-item"><div class="module-num">04</div><div class="module-content"><h4>O Que É Investir de Verdade</h4><p>Inflação, juros compostos, regra dos 72, relação entre risco e retorno, e a proteção do FGC.</p><div class="module-tags"><span class="module-tag">Juros compostos</span><span class="module-tag">Inflação</span><span class="module-tag">Risco</span></div></div></div>
+      <div class="module-item"><div class="module-num">05</div><div class="module-content"><h4>Psicologia do Investidor</h4><p>Vieses cognitivos, controle emocional, como evitar decisões por medo ou ganância e os 10 erros mais comuns do iniciante.</p><div class="module-tags"><span class="module-tag">Comportamento</span><span class="module-tag">Mentalidade</span></div></div></div>
+      <div class="module-item"><div class="module-num">06</div><div class="module-content"><h4>Renda Fixa</h4><p>Tesouro Selic, Tesouro IPCA+, CDB, LCI e LCA — comparativos, tributação e quando cada um faz sentido.</p><div class="module-tags"><span class="module-tag">Tesouro Direto</span><span class="module-tag">CDB</span><span class="module-tag">LCI / LCA</span></div></div></div>
+      <div class="module-item"><div class="module-num">07</div><div class="module-content"><h4>Fundamentos da Bolsa de Valores</h4><p>O que são ações, como as empresas criam valor, dividendos e por que a volatilidade não precisa ser assustadora.</p><div class="module-tags"><span class="module-tag">Ações</span><span class="module-tag">Bolsa</span><span class="module-tag">Dividendos</span></div></div></div>
+      <div class="module-item"><div class="module-num">08</div><div class="module-content"><h4>Fundos de Investimento e ETFs</h4><p>Fundos mútuos, ETFs, FIIs, come-cotas — como funcionam e a vantagem do investimento passivo em índices.</p><div class="module-tags"><span class="module-tag">ETFs</span><span class="module-tag">FIIs</span><span class="module-tag">Fundos</span></div></div></div>
+      <div class="module-item"><div class="module-num">09</div><div class="module-content"><h4>Investimentos Internacionais</h4><p>Como investir no exterior pelo Brasil — ETFs na B3, BDRs, risco cambial e tributação de ativos globais.</p><div class="module-tags"><span class="module-tag">Internacional</span><span class="module-tag">BDRs</span><span class="module-tag">Câmbio</span></div></div></div>
+      <div class="module-item"><div class="module-num">10</div><div class="module-content"><h4>Criando Seu Plano de Investimento</h4><p>Como definir objetivos por horizonte de tempo, avaliar tolerância ao risco e escrever sua Política de Investimento Pessoal.</p><div class="module-tags"><span class="module-tag">Planejamento</span><span class="module-tag">Perfil</span><span class="module-tag">Metas</span></div></div></div>
+      <div class="module-item"><div class="module-num">11</div><div class="module-content"><h4>Construção de Portfólio</h4><p>Diversificação real, três modelos prontos de carteira (conservador, moderado e arrojado) e como rebalancear.</p><div class="module-tags"><span class="module-tag">Carteira</span><span class="module-tag">Diversificação</span><span class="module-tag">Rebalanceamento</span></div></div></div>
+      <div class="module-item"><div class="module-num">12</div><div class="module-content"><h4>Construção de Patrimônio a Longo Prazo</h4><p>Os 4 pilares da riqueza duradoura, aportes regulares com DCA e como criar um hábito de investimento consistente.</p><div class="module-tags"><span class="module-tag">DCA</span><span class="module-tag">Longo prazo</span><span class="module-tag">Hábito</span></div></div></div>
+      <div class="module-item"><div class="module-num">13</div><div class="module-content"><h4>Lendo Informações Financeiras</h4><p>Indicadores econômicos, análise fundamentalista básica (P/L, P/VP, ROE) e como identificar fontes confiáveis.</p><div class="module-tags"><span class="module-tag">Análise</span><span class="module-tag">Indicadores</span></div></div></div>
+      <div class="module-item"><div class="module-num">14</div><div class="module-content"><h4>Erros Comuns de Investimento</h4><p>Como evitar "dicas quentes", identificar sinais de golpe, por que market timing falha e a força da simplicidade.</p><div class="module-tags"><span class="module-tag">Golpes</span><span class="module-tag">Erros</span><span class="module-tag">Proteção</span></div></div></div>
+      <div class="module-item"><div class="module-num">15</div><div class="module-content"><h4>Estratégia Financeira Para a Vida Toda</h4><p>Planejamento para aposentadoria, PGBL vs VGBL, regra dos 4%, independência financeira e preservação de patrimônio.</p><div class="module-tags"><span class="module-tag">Aposentadoria</span><span class="module-tag">IF</span><span class="module-tag">Legado</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CENTRAL CTA ═════════════════════ -->
+<div class="cta-bar">
+  <div class="container">
+    <p style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-700);margin-bottom:10px;">Acesso imediato após o pagamento</p>
+    <h2 style="font-size:clamp(22px,4vw,34px);font-weight:800;color:var(--green-950);margin-bottom:8px;line-height:1.2;">Pronto para começar a construir seu futuro?</h2>
+    <p style="font-size:17px;color:var(--gray-500);margin-bottom:28px;">Tudo isso por apenas <strong style="color:var(--green-800);">R$ 29,90</strong> — menos que um jantar fora.</p>
+    <a href="https://pay.cakto.com.br/pqipomc_934400" target="_blank" rel="noopener" class="btn btn-primary btn-lg">💰 Quero Investir com Inteligência Agora</a>
+  </div>
+</div>
+
+<!-- ═════════════ FOR WHO ═════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Este método é para você?</span>
+      <h2 class="section-title">Veja se Você se <span class="green">Encaixa Aqui</span></h2>
+    </div>
+    <div class="for-who-grid">
+      <div class="for-who-card for-card-yes">
+        <h3>✅ Este método é PARA você se...</h3>
+        <ul class="for-list">
+          <li><span class="check">✓</span><span>Você nunca investiu na vida e não sabe por onde começar</span></li>
+          <li><span class="check">✓</span><span>Você quer entender os investimentos antes de colocar dinheiro em qualquer coisa</span></li>
+          <li><span class="check">✓</span><span>Você tem dificuldade de guardar dinheiro todo mês</span></li>
+          <li><span class="check">✓</span><span>Você se sente perdido entre tantas informações contraditórias</span></li>
+          <li><span class="check">✓</span><span>Você quer construir patrimônio de forma segura e consistente</span></li>
+          <li><span class="check">✓</span><span>Você tem medo de perder dinheiro por falta de conhecimento</span></li>
+          <li><span class="check">✓</span><span>Você quer aprender no seu ritmo, com linguagem simples e prática</span></li>
+        </ul>
+      </div>
+      <div class="for-who-card for-card-no">
+        <h3>❌ Este método NÃO é para você se...</h3>
+        <ul class="for-list">
+          <li><span class="cross">✗</span><span>Você está procurando uma fórmula mágica para ficar rico rápido</span></li>
+          <li><span class="cross">✗</span><span>Você quer dicas de "ações quentes" ou indicações especulativas</span></li>
+          <li><span class="cross">✗</span><span>Você já é um investidor experiente e conhece bem o mercado</span></li>
+          <li><span class="cross">✗</span><span>Você não pretende ler e colocar o conteúdo em prática</span></li>
+          <li><span class="cross">✗</span><span>Você busca estratégias avançadas de day-trade ou derivativos</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SPLIT IMAGE + TEXT ════════════════ -->
+<section class="section" style="background: var(--gray-50); padding-bottom: 0;">
+  <div class="container">
+    <div class="text-center" style="margin-bottom: 0;">
+      <span class="section-label">Por que aprender agora?</span>
+      <h2 class="section-title">O Tempo é o <span class="green">Seu Maior Aliado</span> — Mas Só se Você Começar</h2>
+    </div>
+  </div>
+  <div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+    <div class="split-section">
+      <div class="split-img">
+        <img
+          src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=700&q=80&auto=format&fit=crop"
+          alt="Pessoa planejando investimentos"
+          loading="lazy"
+        />
+      </div>
+      <div class="split-content">
+        <h3>Cada mês sem investir é dinheiro que <em>você perde</em> para a inflação</h3>
+        <p>A poupança rende menos que a inflação na maior parte do tempo. Isso significa que o dinheiro "guardado" na poupança está, na prática, perdendo poder de compra todo mês.</p>
+        <p>Com os investimentos certos — mesmo começando com pouco — você coloca o tempo e os juros compostos do seu lado. O efeito ao longo dos anos é transformador.</p>
+        <p>Este método te mostra exatamente como fazer isso de forma simples, segura e sem precisar de um especialista caro.</p>
+        <a href="https://pay.cakto.com.br/pqipomc_934400" target="_blank" rel="noopener" class="btn btn-gold">📈 Quero Começar a Investir Agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ BENEFITS ════════════════════ -->
+<section class="section benefits-bg">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">O que você ganha</span>
+      <h2 class="section-title" style="color:var(--white);">Mais do que Conhecimento —<br>Você Ganha <span style="color:var(--gold-400);">Confiança</span></h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.55);">Estes são os benefícios reais que leitores relatam após aplicar o conteúdo do guia.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card"><span class="benefit-icon">🧭</span><h4>Clareza para decidir</h4><p>Você saberá comparar produtos financeiros e escolher o mais adequado para cada objetivo.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">💪</span><h4>Confiança para agir</h4><p>Em vez de paralisar por medo, você terá base sólida para dar o primeiro passo.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🔒</span><h4>Proteção financeira</h4><p>Você vai entender como proteger seu dinheiro da inflação e de golpes financeiros.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">📅</span><h4>Organização real</h4><p>Um sistema prático para controlar gastos, poupar e investir de forma consistente.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🌱</span><h4>Crescimento consistente</h4><p>Você vai compreender como o tempo e a consistência constroem patrimônio.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🚫</span><h4>Menos erros custosos</h4><p>Aprenda com os erros dos outros — sem precisar pagar o preço de descobrir na prática.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🔍</span><h4>Leitura crítica do mercado</h4><p>Você vai saber filtrar informações financeiras e identificar fontes confiáveis.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🎯</span><h4>Objetivos financeiros claros</h4><p>Como definir metas reais de curto, médio e longo prazo e criar o caminho para elas.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">⚖️</span><h4>Equilíbrio risco e retorno</h4><p>Você vai entender seu próprio perfil de investidor e montar uma carteira adequada.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🏡</span><h4>Visão de longo prazo</h4><p>Como pensar na aposentadoria, independência financeira e deixar um legado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ BONUS ═══════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Incluído na sua compra</span>
+      <h2 class="section-title">5 Bônus Exclusivos — <span class="gold">100% Grátis</span></h2>
+      <p class="section-desc">Além dos 15 capítulos, você recebe ferramentas práticas para colocar tudo em ação imediatamente.</p>
+    </div>
+    <div class="bonus-wrap">
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus<span>1</span></div>
+        <div class="bonus-content">
+          <h4>Plano de Transformação Financeira em 30 Dias</h4>
+          <p>Um roteiro diário com tarefas concretas distribuídas em 4 semanas — do diagnóstico financeiro até o primeiro aporte. Você saberá exatamente o que fazer em cada dia.</p>
+          <p class="bonus-value">✅ Incluído gratuitamente</p>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus<span>2</span></div>
+        <div class="bonus-content">
+          <h4>Checklist do Investidor Iniciante</h4>
+          <p>Lista completa com fundamentos, primeiros investimentos e planejamento de longo prazo. Marque cada item conforme avança na sua jornada financeira.</p>
+          <p class="bonus-value">✅ Incluído gratuitamente</p>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus<span>3</span></div>
+        <div class="bonus-content">
+          <h4>Template de Revisão Financeira Mensal</h4>
+          <p>Um modelo completo para revisar seu mês financeiro, comparar com suas metas e planejar o próximo. Com perguntas de reflexão para você evoluir mês a mês.</p>
+          <p class="bonus-value">✅ Incluído gratuitamente</p>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus<span>4</span></div>
+        <div class="bonus-content">
+          <h4>Planilha de Definição de Metas Financeiras</h4>
+          <p>Organize seus objetivos de curto, médio e longo prazo com valores, prazos e o aporte mensal necessário para cada meta — tudo em um só lugar.</p>
+          <p class="bonus-value">✅ Incluído gratuitamente</p>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">Bônus<span>5</span></div>
+        <div class="bonus-content">
+          <h4>Roteiro para Construção de Patrimônio</h4>
+          <p>Um mapa das 7 fases de construção de riqueza — da Fase 0 (Fundação) até a Fase 6 (Independência Financeira). Saiba exatamente em que fase você está e o que fazer a seguir.</p>
+          <p class="bonus-value">✅ Incluído gratuitamente</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PHOTO + STATS STRIP ══════════════ -->
+<div style="position:relative;overflow:hidden;">
+  <img
+    src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1200&q=80&auto=format&fit=crop"
+    alt="Pessoa feliz com crescimento financeiro"
+    style="width:100%;height:280px;object-fit:cover;display:block;filter:brightness(0.45);"
+    loading="lazy"
+  />
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+    <div style="display:flex;gap:48px;flex-wrap:wrap;justify-content:center;padding:0 24px;">
+      <div style="text-align:center;color:#fff;">
+        <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold-400);line-height:1;">R$ 29,90</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">Investimento único</div>
+      </div>
+      <div style="width:1px;height:60px;background:rgba(255,255,255,0.2);align-self:center;"></div>
+      <div style="text-align:center;color:#fff;">
+        <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold-400);line-height:1;">7 dias</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">Garantia total</div>
+      </div>
+      <div style="width:1px;height:60px;background:rgba(255,255,255,0.2);align-self:center;"></div>
+      <div style="text-align:center;color:#fff;">
+        <div style="font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--gold-400);line-height:1;">20+</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">Ferramentas práticas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ TESTIMONIALS ═══════════════ -->
+<section class="section" style="background:var(--gray-50);">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">O que estão dizendo</span>
+      <h2 class="section-title">Leitores que <span class="green">Transformaram</span> suas Finanças</h2>
+      <p class="section-desc">Depoimentos de pessoas que decidiram dar o primeiro passo.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Tinha muito medo de investir e achava que era coisa só para quem tem muito dinheiro. Depois de seguir este método, entendi que posso começar com pouco e que o importante é a consistência. Finalmente abri minha conta na corretora!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar testi-av-green">AM</div>
+          <div><div class="testi-name">Ana M.</div><div class="testi-role">Professora, São Paulo</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Linguagem super clara, sem aqueles termos técnicos que confundem tudo. Finalmente entendi a diferença entre Tesouro Selic e Tesouro IPCA+. Vale muito mais do que o preço."</p>
+        <div class="testi-author">
+          <div class="testi-avatar testi-av-gold">RC</div>
+          <div><div class="testi-name">Ricardo C.</div><div class="testi-role">Técnico de TI, Minas Gerais</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O capítulo sobre psicologia do investidor mudou minha visão. Eu sempre vendia meus investimentos quando o mercado caía. Agora entendo que é justamente na queda que temos que manter a calma."</p>
+        <div class="testi-author">
+          <div class="testi-avatar testi-av-blue">FS</div>
+          <div><div class="testi-name">Fernanda S.</div><div class="testi-role">Enfermeira, Rio de Janeiro</div></div>
+        </div>
+      </div>
+      <div class="testi-placeholder">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p><em>"Seu depoimento pode aparecer aqui."</em></p>
+        <strong>Área reservada para depoimentos verificados</strong>
+      </div>
+      <div class="testi-placeholder">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p><em>"Compartilhe sua experiência após a leitura."</em></p>
+        <strong>Área reservada para depoimentos verificados</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ FAQ ══════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Dúvidas frequentes</span>
+      <h2 class="section-title">Perguntas e <span class="green">Respostas</span></h2>
+      <p class="section-desc">Tudo que você precisa saber antes de garantir seu acesso.</p>
+    </div>
+    <div class="faq-wrap">
+
+      <details class="faq-item">
+        <summary>Preciso ter conhecimento prévio para seguir este método?</summary>
+        <div class="faq-answer">Não. O método foi desenvolvido especificamente para quem está começando do zero. Cada conceito é apresentado em linguagem simples, sem jargões desnecessários, de forma progressiva — você não precisa saber absolutamente nada sobre finanças para aproveitar ao máximo.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Preciso ter muito dinheiro para investir?</summary>
+        <div class="faq-answer">Não. Você vai aprender que é possível começar a investir com poucos reais — algumas opções como o Tesouro Direto permitem aplicar a partir de R$ 30. O importante não é o valor inicial, e sim a consistência. O método mostra exatamente como construir esse hábito independentemente do seu salário.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O método garante que vou ganhar dinheiro investindo?</summary>
+        <div class="faq-answer">Não. Este método é um material educacional. Ele não garante lucros, não faz promessas de rentabilidade e não constitui consultoria financeira. Todo investimento envolve risco. O objetivo do método é te dar conhecimento, clareza e ferramentas para tomar decisões mais informadas — o resultado dependerá das suas escolhas e do contexto do mercado.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como vou receber o método após a compra?</summary>
+        <div class="faq-answer">Após a confirmação do pagamento, você receberá acesso imediato ao arquivo digital. O método está disponível em formato compatível com computadores, tablets e smartphones — você pode ler onde e quando quiser, no seu ritmo.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O conteúdo é atualizado? Vale para o mercado atual?</summary>
+        <div class="faq-answer">Sim. O conteúdo foi desenvolvido com foco nos fundamentos financeiros e nos produtos disponíveis no mercado brasileiro — Tesouro Direto, CDB, LCI, LCA, ETFs, ações na B3, investimentos internacionais e muito mais. Os princípios de organização financeira e construção de patrimônio são atemporais e continuarão relevantes independentemente do momento do mercado.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>A garantia é de verdade? Como funciona?</summary>
+        <div class="faq-answer">Sim, é uma garantia real de 7 dias. Se por qualquer motivo você não ficar satisfeito com o conteúdo, basta entrar em contato dentro do prazo e devolveremos 100% do seu dinheiro — sem perguntas, sem burocracia. Compramos de volta sua confiança.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O método fala sobre ações específicas ou dá dicas de investimento?</summary>
+        <div class="faq-answer">Não. Este material não indica ações, fundos ou produtos específicos para comprar. O foco é na educação financeira, nos conceitos e estratégias que te ajudam a tomar suas próprias decisões com autonomia. Não somos corretora nem consultores de investimentos.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Posso ler no celular?</summary>
+        <div class="faq-answer">Sim. O método está em formato digital compatível com qualquer dispositivo — smartphone, tablet, computador ou e-reader. Você pode ler offline, no transporte público, em casa ou onde preferir.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Qual a diferença entre este método e os conteúdos gratuitos da internet?</summary>
+        <div class="faq-answer">O conteúdo gratuito na internet é fragmentado, muitas vezes superficial, e frequentemente focado em vender produtos ou serviços. Este método foi construído como um currículo completo e estruturado, do básico ao avançado, sem conflito de interesse. Você economiza meses de pesquisa e ganha um caminho claro e progressivo para seguir.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Serve para quem já tem algumas dívidas?</summary>
+        <div class="faq-answer">Com certeza. O Capítulo 3 é dedicado inteiramente à eliminação de dívidas, com estratégias comprovadas como a avalanche e a bola de neve. O método mostra como priorizar o pagamento das dívidas antes de investir — e como fazer a transição de forma inteligente quando estiver livre delas.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Tenho mais de 50 anos. Ainda vale a pena aprender sobre investimentos?</summary>
+        <div class="faq-answer">Absolutamente. O método tem um capítulo dedicado ao planejamento para diferentes fases da vida. Não existe idade errada para começar — o segundo melhor momento para investir é agora. O guia também aborda aposentadoria, PGBL vs VGBL e preservação de patrimônio, especialmente relevantes para quem está em fase mais avançada da vida.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O método é só teoria ou tem exercícios práticos?</summary>
+        <div class="faq-answer">Tem muito conteúdo prático. Cada capítulo traz exercícios, estudos de caso e planos de ação. Além disso, você recebe 5 bônus práticos: um plano de 30 dias com tarefas diárias, checklist, template de revisão mensal, planilha de metas e roteiro de construção de patrimônio.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Posso compartilhar o método com outras pessoas?</summary>
+        <div class="faq-answer">O método é licenciado para uso pessoal. Compartilhar o arquivo com terceiros viola os direitos autorais. Se quiser presentear alguém, é possível adquirir cópias adicionais pelo mesmo valor — uma ótima ideia de presente para quem você deseja ajudar financeiramente.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como funciona o pagamento? É seguro?</summary>
+        <div class="faq-answer">O pagamento é processado por plataformas seguras com criptografia SSL. Aceitamos cartão de crédito, PIX e boleto bancário. Seus dados financeiros são protegidos e nunca armazenados em nossos servidores.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O método aborda investimentos internacionais também?</summary>
+        <div class="faq-answer">Sim. O Capítulo 9 é dedicado inteiramente a investimentos no exterior — como acessar o mercado global pelo Brasil usando ETFs disponíveis na B3 e BDRs, como funciona a exposição ao câmbio e como a tributação funciona para ativos internacionais.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ GUARANTEE ═══════════════════ -->
+<section class="section-sm" style="background:var(--gray-50);">
+  <div class="container">
+    <div class="guarantee-box">
+      <div class="guarantee-icon">🛡️</div>
+      <div class="guarantee-text">
+        <h3>Garantia Incondicional de 7 Dias</h3>
+        <p>Estamos tão confiantes na qualidade deste material que oferecemos uma garantia completa: se por qualquer motivo você não ficar satisfeito nos primeiros 7 dias após a compra, devolvemos 100% do seu dinheiro — sem perguntas, sem burocracia, sem complicação.</p>
+        <p style="margin-top:12px;">Você não tem nada a perder. O risco é todo nosso.</p>
+        <div class="guarantee-chips">
+          <span class="guarantee-chip">✅ 7 dias de garantia</span>
+          <span class="guarantee-chip">✅ Reembolso 100%</span>
+          <span class="guarantee-chip">✅ Sem burocracia</span>
+          <span class="guarantee-chip">✅ Sem perguntas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ FINAL CTA ═══════════════════ -->
+<section class="final-cta-bg" id="comprar">
+  <div class="container">
+    <span class="final-cta-eyebrow">🎯 Sua decisão mais inteligente de hoje</span>
+    <h2 class="final-cta-title">
+      Comece Hoje.<br>
+      Seu Futuro Financeiro<br>
+      Começa com Uma <em>Decisão.</em>
+    </h2>
+    <p class="final-cta-sub">
+      Cada dia que passa sem conhecimento é um dia de oportunidade perdida. O melhor momento para começar foi ontem — o segundo melhor momento é agora.
+    </p>
+    <div class="final-price-row">
+      <span class="final-price-old">De R$ 97,00</span>
+      <span class="final-price-new"><sup>R$</sup>29,90</span>
+    </div>
+    <a href="https://pay.cakto.com.br/pqipomc_934400" target="_blank" rel="noopener" class="btn btn-gold btn-lg" style="font-size:20px;padding:24px 60px;">
+      🚀 Sim! Quero Investir e Mudar Minha Vida
+    </a>
+    <div class="final-note">
+      <span>🔒 Pagamento 100% seguro</span>
+      <span class="final-note-dot"></span>
+      <span>📲 Acesso imediato</span>
+      <span class="final-note-dot"></span>
+      <span>🛡️ Garantia de 7 dias</span>
+      <span class="final-note-dot"></span>
+      <span>📖 15 capítulos completos</span>
+      <span class="final-note-dot"></span>
+      <span>🎁 5 bônus incluídos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ FOOTER ══════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p style="font-size:15px;font-weight:600;color:#888;margin-bottom:8px;">Investimentos Sem Complicação</p>
+    <p>
+      Este produto é um método educacional. Não constitui consultoria financeira, recomendação de investimento ou garantia de resultados.<br>
+      Investimentos envolvem riscos. Consulte um profissional certificado antes de tomar decisões financeiras.
+    </p>
+    <p style="margin-top:16px;">
+      <a href="#">Política de Privacidade</a> &nbsp;|&nbsp;
+      <a href="#">Termos de Uso</a> &nbsp;|&nbsp;
+      <a href="#">Garantia e Reembolso</a> &nbsp;|&nbsp;
+      <a href="#">Contato</a>
+    </p>
+    <p style="margin-top:16px;color:#555;">Copyright &copy; 2025. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
